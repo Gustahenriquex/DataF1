@@ -5,6 +5,12 @@ sources:
     description: Source payloads loaded by `f1i ingest` (Jolpica-F1 and FastF1).
     tables:
       - name: jolpica_results
+        description: Classified race results per season, round, and driver.
       - name: jolpica_driver_standings
+        description: Latest driver championship standings snapshot per season.
       - name: fastf1_laps
+        description: Normalized FastF1 lap timing records (2018+ seasons).
       - name: fastf1_stints
+        description: Derived driver stints with compound and tyre life start.
+      - name: ingestion_runs
+        description: Execution metadata and audit trail for ingestion runs.

@@ -1,6 +1,7 @@
 version: 2
 models:
   - name: stg_results
+    description: Standardized Jolpica race results.
     columns:
       - name: season
         data_tests: [not_null]
@@ -8,16 +9,50 @@ models:
         data_tests: [not_null]
       - name: driver_id
         data_tests: [not_null]
-  - name: stg_laps
+      - name: constructor_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+  - name: stg_driver_standings
+    description: Standardized driver championship standings snapshots.
     columns:
+      - name: season
+        data_tests: [not_null]
+      - name: after_round
+        data_tests: [not_null]
+      - name: driver_id
+        data_tests: [not_null]
+  - name: stg_laps
+    description: Standardized FastF1 laps with normalized tyre compound labels.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
       - name: driver
         data_tests: [not_null]
       - name: lap_number
         data_tests: [not_null]
       - name: compound
         data_tests:
+          - not_null
           - accepted_values:
               arguments:
                 values: [SOFT, MEDIUM, HARD, INTERMEDIATE, WET, UNKNOWN]
-              config:
-                severity: warn
+  - name: stg_stints
+    description: Standardized driver stint summaries.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver
+        data_tests: [not_null]
+      - name: stint
+        data_tests: [not_null]
+      - name: compound
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [SOFT, MEDIUM, HARD, INTERMEDIATE, WET, UNKNOWN]

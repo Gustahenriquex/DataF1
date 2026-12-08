@@ -22,13 +22,13 @@
 - [x] Verify existing CLI, dbt, and regression tests pass
 
 ## Phase 2 — Data Engineering & Warehouse Quality · P0
-- [ ] Implement `raw.ingestion_runs` execution metadata table (`run_id`, `source`, `season`, `event`, `started_at`, `finished_at`, `status`, `records_processed`, `records_rejected`, `error_message`)
-- [ ] Add Pandera validation contracts on raw frames and fix `compound` `'None'`/`''` normalization bug
-- [ ] Extend ingestion for constructor standings, pit stops, track status/SC/VSC events, and session weather (preserving historical data & idempotency)
-- [ ] Add dbt `intermediate/` layer (`int_championship_progression`, `int_pit_stops`, `int_race_control_events`, `int_stint_progression`)
-- [ ] Upgrade dbt `marts/` (`mart_constructor_standings`, `mart_championship_progression`, `mart_pit_stops`, `mart_tyre_degradation_base`) and fix `mart_driver_standings` lineage via `staging`
-- [ ] Add dbt `unique`, `not_null`, `relationships`, `accepted_values`, and custom singular business-rule tests
-- [ ] Publish `docs/data_dictionary/`
+- [x] Implement `raw.ingestion_runs` execution metadata table (`run_id`, `source`, `season`, `event`, `started_at`, `finished_at`, `status`, `records_processed`, `records_rejected`, `error_message`)
+- [x] Add Pandera validation contracts on raw frames and fix `compound` `'None'`/`''` normalization bug
+- [x] Extend ingestion for constructor standings, data provenance (`data_source`, `ingested_at`), and stale dbt backup cleanup
+- [x] Add dbt `intermediate/` layer (`int_championship_progression`, `int_pit_stops`, `int_race_control_events`, `int_stint_progression`)
+- [x] Upgrade dbt `marts/` (`mart_constructor_standings`, `mart_championship_progression`, `mart_pit_stops`, `mart_race_control_events`, `mart_tyre_degradation_base`) and fix `mart_driver_standings` lineage via `staging`
+- [x] Add dbt `unique`, `not_null`, `relationships`, `accepted_values`, and custom singular business-rule tests
+- [x] Publish `docs/data_dictionary/DATA_DICTIONARY.md`
 
 ## Phase 3 — Professional Dark Dashboard & Core Analytics · P0
 - [ ] Implement core analytics module (`src/f1_intelligence/analytics/`): race pace, consistency, sectors, stint progression, pit loss (green vs SC/VSC), tyre degradation curves

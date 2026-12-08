@@ -51,3 +51,24 @@ This log records every engineering phase, architectural decision, file change, c
 - `ruff check .` → Passed (`0` errors across `src`, `tests`, `app`).
 - `ruff format --check .` → Passed (`49 files already formatted`).
 - `pytest` (offline unit suite) → `58 passed, 3 deselected`.
+
+---
+
+## 2026-12-08 — Phase 2: Data Engineering & Warehouse Quality (`feature/data-quality`)
+
+### Actions Taken
+1. Added Pandera validation contracts (`src/f1_intelligence/data/contracts.py`) for `results`, `driver_standings`, `laps`, and `stints`, filtering structurally invalid rows (`records_rejected`) and enforcing compound normalization (`'None'`/`''`/NULL → `'UNKNOWN'`).
+2. Updated `ingest_season()` (`src/f1_intelligence/ingestion/pipeline.py`) to attach provenance (`data_source`, `ingested_at`), ingest `jolpica_constructor_standings`, and record execution metadata in `raw.ingestion_runs`.
+3. Added `cleanup_stale_dbt_backups()` before `dbt build`/`run` and `connect_timeout: 3` in `dbt/profiles.yml` to prevent leftover `*__dbt_backup` collisions.
+4. Upgraded dbt layers:
+   - `staging`: added `stg_driver_standings.sql`; normalized literal `'None'`/`''` compounds in `stg_laps.sql` and `stg_stints.sql`; upgraded `accepted_values` test to error severity.
+   - `intermediate`: created `int_championship_progression.sql`, `int_pit_stops.sql`, `int_race_control_events.sql`, `int_stint_progression.sql` + `schema.yml`.
+   - `marts`: fixed `mart_driver_standings.sql` lineage via `stg_driver_standings`; created `mart_constructor_standings.sql`, `mart_championship_progression.sql`, `mart_pit_stops.sql`, `mart_race_control_events.sql`, `mart_tyre_degradation_base.sql` + `schema.yml` (`not_null`, `relationships`, `accepted_values`).
+   - `dbt/tests/`: added `assert_results_unique_driver_race.sql`, `assert_laps_valid_ranges.sql`, `assert_stints_lap_bounds.sql`.
+5. Published `docs/data_dictionary/DATA_DICTIONARY.md`.
+6. Added `tests/data_quality/test_contracts.py` (including validation against local 2022 & 2025 raw parquet files).
+
+### Verification
+- `ruff check .` & `ruff format --check .` → Passed.
+- `pytest` (offline suite including data quality tests) → `63 passed, 3 deselected`.
+- Note: live `dbt build` against PostgreSQL requires Docker PostgreSQL running (offline on this workstation; runs in CI service container).

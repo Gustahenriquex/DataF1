@@ -13,6 +13,12 @@ from uuid import uuid4
 import pandas as pd
 
 from f1_intelligence.config.settings import PROJECT_ROOT, Settings
+from f1_intelligence.data.contracts import (
+    validate_laps,
+    validate_results,
+    validate_standings,
+    validate_stints,
+)
 from f1_intelligence.data.laps import derive_stints, flag_clean_laps
 from f1_intelligence.database.session import get_engine
 from f1_intelligence.database.writer import record_ingestion_run, replace_partition
@@ -67,18 +73,23 @@ def ingest_season(
 
     jolpica_started = datetime.now(UTC)
     try:
-        results = results_frame(jolpica.fetch(f"{season}/results", refresh=fresh))
-        standings = driver_standings_frame(
+        raw_results = results_frame(jolpica.fetch(f"{season}/results", refresh=fresh))
+        raw_standings = driver_standings_frame(
             jolpica.fetch(f"{season}/driverStandings", refresh=fresh)
         )
         c_standings = constructor_standings_frame(
             jolpica.fetch(f"{season}/constructorStandings", refresh=fresh)
         )
+        res_out = validate_results(raw_results)
+        std_out = validate_standings(raw_standings)
+        results = res_out.frame.assign(data_source="jolpica", ingested_at=jolpica_started)
+        standings = std_out.frame.assign(data_source="jolpica", ingested_at=jolpica_started)
         rows = replace_partition(engine, results, "jolpica_results", keys=["season"])
         rows += replace_partition(engine, standings, "jolpica_driver_standings", keys=["season"])
         if not c_standings.empty:
+            c_df = c_standings.assign(data_source="jolpica", ingested_at=jolpica_started)
             rows += replace_partition(
-                engine, c_standings, "jolpica_constructor_standings", keys=["season"]
+                engine, c_df, "jolpica_constructor_standings", keys=["season"]
             )
         record_ingestion_run(
             engine,
@@ -90,6 +101,7 @@ def ingest_season(
             finished_at=datetime.now(UTC),
             status="success",
             records_processed=rows,
+            records_rejected=res_out.records_rejected + std_out.records_rejected,
         )
     except Exception as exc:
         record_ingestion_run(
@@ -110,13 +122,18 @@ def ingest_season(
     for round_ in parse_rounds(rounds_spec, available_rounds):
         round_started = datetime.now(UTC)
         try:
-            laps = _with_rate_limit_waits(lambda r=round_: _race_laps(settings, season, r, refresh))
-            laps = flag_clean_laps(laps)
-            stints = derive_stints(laps)
+            raw_laps = _with_rate_limit_waits(
+                lambda r=round_: _race_laps(settings, season, r, refresh)
+            )
+            laps_out = validate_laps(flag_clean_laps(raw_laps))
+            stints_out = validate_stints(derive_stints(laps_out.frame))
+            laps = laps_out.frame.assign(data_source="fastf1", ingested_at=round_started)
+            stints = stints_out.frame.assign(data_source="fastf1", ingested_at=round_started)
             processed = replace_partition(engine, laps, "fastf1_laps", keys=["season", "round"])
             processed += replace_partition(
                 engine, stints, "fastf1_stints", keys=["season", "round"]
             )
+            rejected = laps_out.records_rejected + stints_out.records_rejected
             report.loaded_rounds.append(round_)
             record_ingestion_run(
                 engine,
@@ -128,6 +145,7 @@ def ingest_season(
                 finished_at=datetime.now(UTC),
                 status="success",
                 records_processed=processed,
+                records_rejected=rejected,
             )
         except Exception as exc:  # one bad session must not stop the season
             logger.exception("round failed", extra={"season": season, "round": round_})
@@ -176,9 +194,41 @@ def _race_laps(settings: Settings, season: int, round_: int, refresh: bool) -> p
     return laps
 
 
+def cleanup_stale_dbt_backups(settings: Settings) -> int:
+    """Drop leftover `*__dbt_backup` views/tables from interrupted dbt runs."""
+    from sqlalchemy import text
+
+    engine = get_engine(settings)
+    dropped = 0
+    try:
+        with engine.begin() as conn:
+            rows = conn.execute(
+                text(
+                    """
+                    SELECT table_schema, table_name, table_type
+                    FROM information_schema.tables
+                    WHERE table_schema IN ('staging', 'intermediate', 'marts', 'analytics')
+                      AND table_name LIKE '%\\_\\_dbt\\_backup' ESCAPE '\\'
+                    """
+                )
+            ).fetchall()
+            for schema, name, table_type in rows:
+                kind = "VIEW" if "VIEW" in str(table_type).upper() else "TABLE"
+                conn.execute(text(f'DROP {kind} IF EXISTS "{schema}"."{name}" CASCADE'))
+                dropped += 1
+    except Exception as exc:
+        logger.debug("skipped stale dbt backup cleanup", extra={"reason": str(exc)[:120]})
+    finally:
+        engine.dispose()
+    return dropped
+
+
 def run_dbt(settings: Settings, args: list[str]) -> bool:
     """Run dbt in-process, passing DB credentials temporarily via environment variables."""
     from dbt.cli.main import dbtRunner
+
+    if args and args[0] in {"build", "run"}:
+        cleanup_stale_dbt_backups(settings)
 
     env_overrides = {
         "F1I_DB_HOST": settings.db_host,
