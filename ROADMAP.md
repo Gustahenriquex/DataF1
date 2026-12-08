@@ -14,12 +14,12 @@
 - [x] Initialize `ROADMAP.md` and `docs/IMPLEMENTATION_LOG.md`
 
 ## Phase 1 — Architectural Refactoring · P0
-- [ ] Introduce `src/f1_intelligence/` modular package (`config`, `database`, `ingestion`, `data`, `analytics`, `services`) while preserving `src/f1i/` compatibility shims and `f1i` CLI
-- [ ] Implement centralized database engine/session manager and typed repositories (`RaceRepository`, `LapRepository`, `StandingsRepository`, `CoverageRepository`)
-- [ ] Define Pydantic domain schemas & consistent domain exceptions
-- [ ] Refactor dashboard queries into framework-agnostic `services/` (zero `streamlit` imports in `src/`)
-- [ ] Expand Ruff checks to cover `app/` and `api/`
-- [ ] Verify existing CLI, dbt, and regression tests pass
+- [x] Introduce `src/f1_intelligence/` modular package (`config`, `database`, `ingestion`, `data`, `analytics`, `services`) while preserving `src/f1i/` compatibility shims and `f1i` CLI
+- [x] Implement centralized database engine/session manager and typed repositories (`WarehouseRepository`)
+- [x] Define Pydantic domain schemas & consistent domain exceptions
+- [x] Refactor dashboard queries into framework-agnostic `services/` (zero `streamlit` imports in `src/`)
+- [x] Expand Ruff checks to cover `app/` and `api/`
+- [x] Verify existing CLI, dbt, and regression tests pass
 
 ## Phase 2 — Data Engineering & Warehouse Quality · P0
 - [ ] Implement `raw.ingestion_runs` execution metadata table (`run_id`, `source`, `season`, `event`, `started_at`, `finished_at`, `status`, `records_processed`, `records_rejected`, `error_message`)

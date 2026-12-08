@@ -28,3 +28,26 @@ This log records every engineering phase, architectural decision, file change, c
 - **Git branching:** Create `develop` branch from `main` and use feature branches per phase without force-pushing or altering `main` history.
 - **Incremental migration:** Introduce `src/f1_intelligence/` as the canonical modular package while maintaining compatibility shims in `src/f1i/` and preserving `f1i` CLI entry points until migration completes.
 - **Database availability:** Since Docker Desktop is currently stopped on this workstation (`8.0 GB` free disk), ensure all analytical services, ML pipelines, simulator, API, and UI can be thoroughly tested offline (unit/API/ML/simulation/AI tests + SQLite/DuckDB/mocked-PostgreSQL test parity where appropriate) while remaining 100% PostgreSQL-17 + dbt-postgres native for production and integration runs.
+
+---
+
+## 2026-12-08 — Phase 1: Architectural Refactoring (`feature/architecture-refactor`)
+
+### Actions Taken
+1. Added `scikit-learn`, `scipy`, `fastapi`, `uvicorn[standard]` via `uv add` (updating `pyproject.toml` and `uv.lock`).
+2. Created modular `src/f1_intelligence/` package:
+   - `exceptions.py`: `F1IntelligenceError`, `ConfigurationError`, `DatabaseUnavailableError`, `DataNotFoundError`, `DataValidationError`, `IngestionError`, `ModelNotAvailableError`, `SimulationError`, `ToolExecutionError`.
+   - `config/`: `Settings` (with API, ML artifact, and optional LLM config) and `configure_logging()`.
+   - `schemas/`: Pydantic v2 DTOs (`RaceSummary`, `RaceResultRow`, `DriverStandingRow`, `ConstructorStandingRow`, `ChampionshipPointRow`, `StintRow`, `DriverPaceRow`, `PitStopRow`, `DataCoverageRow`, `IngestionRunRecord`, `AvailabilityInfo`, `ErrorResponse`).
+   - `database/`: `DatabaseManager`, `WarehouseRepository`, `replace_partition()`, `record_ingestion_run()`.
+   - `data/`: `normalize_compound_series()` (fixing literal `'None'` / empty compound bug), `flag_clean_laps()`, `derive_stints()`.
+   - `ingestion/`: migrated `jolpica.py` (added `constructor_standings_frame`), `fastf1_loader.py` (added on-demand `load_telemetry_sample`), `pipeline.py` (added `ingestion_runs` tracking and safe env restoration in `run_dbt()`), `keep_awake.py`.
+   - `services/`: framework-agnostic `WarehouseService`.
+   - `cli.py`: preserved `f1i` commands and added `f1i api`.
+3. Preserved full backward compatibility via shims in `src/f1i/` and refactored `app/streamlit_app.py` to remove raw SQL and call `WarehouseService`.
+4. Added `tests/unit/test_warehouse_service.py` (6 unit tests).
+
+### Verification
+- `ruff check .` → Passed (`0` errors across `src`, `tests`, `app`).
+- `ruff format --check .` → Passed (`49 files already formatted`).
+- `pytest` (offline unit suite) → `58 passed, 3 deselected`.
