@@ -31,18 +31,18 @@
 - [x] Publish `docs/data_dictionary/DATA_DICTIONARY.md`
 
 ## Phase 3 — Professional Dark Dashboard & Core Analytics · P0
-- [ ] Implement core analytics module (`src/f1_intelligence/analytics/`): race pace, consistency, sectors, stint progression, pit loss (green vs SC/VSC), tyre degradation curves
-- [ ] Apply dark motorsport cockpit palette (`#0B0F14`, `#151B23`, `#1C2530`, `#F3F4F6`, `#9CA3AF`, `#E10600`) and shared UI components (`app/main.py`, `app/navigation.py`, `app/components/`, `app/assets/`)
-- [ ] Build 8 multi-page Streamlit pages:
-  - [ ] `01_Season_Overview.py`
-  - [ ] `02_Race_Analysis.py`
-  - [ ] `03_Driver_Comparison.py`
-  - [ ] `04_Telemetry.py` (with explicit unavailable-channel indicators)
-  - [ ] `05_Tyre_Analysis.py` (observed performance vs estimated degradation)
-  - [ ] `06_Strategy_Simulator.py`
-  - [ ] `07_ML_Predictions.py`
-  - [ ] `08_AI_Race_Engineer.py`
-- [ ] Keep legacy `app/streamlit_app.py` working or redirecting cleanly for backward compatibility
+- [x] Implement core analytics module (`src/f1_intelligence/analytics/`): race pace, consistency, sectors, stint progression, pit loss (green vs SC/VSC), tyre degradation curves
+- [x] Apply dark motorsport cockpit palette (`#0B0F14`, `#151B23`, `#1C2530`, `#F3F4F6`, `#9CA3AF`, `#E10600`) and shared UI components (`app/main.py`, `app/navigation.py`, `app/components/`, `app/assets/`)
+- [x] Build 8 multi-page Streamlit pages:
+  - [x] `01_Season_Overview.py`
+  - [x] `02_Race_Analysis.py`
+  - [x] `03_Driver_Comparison.py`
+  - [x] `04_Telemetry.py` (with explicit unavailable-channel indicators)
+  - [x] `05_Tyre_Analysis.py` (observed performance vs estimated degradation)
+  - [x] `06_Strategy_Simulator.py` (scaffold ready for Phase 5 wiring)
+  - [x] `07_ML_Predictions.py` (scaffold ready for Phase 4 wiring)
+  - [x] `08_AI_Race_Engineer.py` (scaffold ready for Phase 6 wiring)
+- [x] Keep legacy `app/streamlit_app.py` working cleanly for backward compatibility
 
 ## Phase 4 — Advanced Analytics & Machine Learning · P0
 - [ ] Leakage-safe feature engineering (`src/f1_intelligence/features/`) using pre-race / pre-lap-only context

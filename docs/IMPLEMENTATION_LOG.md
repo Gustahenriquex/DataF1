@@ -72,3 +72,24 @@ This log records every engineering phase, architectural decision, file change, c
 - `ruff check .` & `ruff format --check .` → Passed.
 - `pytest` (offline suite including data quality tests) → `63 passed, 3 deselected`.
 - Note: live `dbt build` against PostgreSQL requires Docker PostgreSQL running (offline on this workstation; runs in CI service container).
+
+---
+
+## 2026-12-08 — Phase 3: Analytics Engine & Dark Cockpit (`feature/dashboard`)
+
+### Actions Taken
+1. Built pure-Python analytical services in `src/f1_intelligence/analytics/`:
+   - `race_pace.py`: `compare_drivers()`, `compute_lap_delta()`, `extract_safety_car_laps()`.
+   - `tyre_degradation.py`: `analyze_tyre_degradation()` separating observed lap progression from fuel-corrected slope estimation with 95% confidence intervals and $R^2$.
+   - `pit_stops.py`: `analyze_pit_stops()` separating green-flag pit stops from SC/VSC pit stops.
+   - `telemetry.py`: `compare_driver_telemetry()` aligning FastF1 traces on Distance and reporting unavailable channels explicitly.
+2. Documented all formulas and caveats in `docs/metrics.md`.
+3. Built the dark motorsport cockpit (`#0B0F14`, `#151B23`, `#1C2530`, `#F3F4F6`, `#9CA3AF`, `#E10600`):
+   - Updated `.streamlit/config.toml` and created `app/assets/cockpit.css`.
+   - Built `app/main.py`, `app/navigation.py`, `app/components/` (`theme.py`, `filters.py`, `charts.py`).
+   - Built all 8 pages under `app/pages/` (Pages 1–5 live against `WarehouseService` + `analytics`; Pages 6–8 scaffolded for Phases 4–6 wiring).
+4. Added synthetic analytics unit tests (`tests/unit/test_analytics.py`) and offline `AppTest` cockpit rendering tests across all 8 pages (`tests/unit/test_cockpit_pages.py`).
+
+### Verification
+- `ruff check .` & `ruff format --check .` → Passed.
+- `pytest` (offline suite) → `75 passed, 3 deselected`.
