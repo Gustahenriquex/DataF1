@@ -11,3 +11,4 @@ f1i:
       dbname: "{{ env_var('F1I_DB_NAME', 'f1i') }}"
       schema: analytics
       threads: 4
+      connect_timeout: 3
