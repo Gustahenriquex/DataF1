@@ -1,8 +1,5 @@
-"""F1 Intelligence — strategic analytics platform for Formula 1."""
+"""Backward-compatibility alias for `f1_intelligence`."""
 
-from importlib.metadata import PackageNotFoundError, version
+from f1_intelligence import __version__
 
-try:
-    __version__ = version("f1-intelligence")
-except PackageNotFoundError:  # running from a source tree without installation
-    __version__ = "0.0.0+unknown"
+__all__ = ["__version__"]
