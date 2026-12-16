@@ -1,0 +1,118 @@
+version: 2
+models:
+  - name: mart_race_results
+    description: Classified race results per season, round, and driver.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+  - name: mart_driver_standings
+    description: Latest driver standings snapshot per season.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: driver_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_results')
+                field: driver_id
+  - name: mart_constructor_standings
+    description: Season constructor championship standings derived from race results.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: constructor_id
+        data_tests: [not_null]
+      - name: position
+        data_tests: [not_null]
+  - name: mart_championship_progression
+    description: Round-by-round cumulative driver and constructor championship progression.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: entity_id
+        data_tests: [not_null]
+  - name: mart_laps
+    description: Enriched lap timing table joined with driver names.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver
+        data_tests: [not_null]
+      - name: lap_number
+        data_tests: [not_null]
+      - name: compound
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [SOFT, MEDIUM, HARD, INTERMEDIATE, WET, UNKNOWN]
+  - name: mart_stints
+    description: Stint-level tyre usage and clean-lap summary.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver
+        data_tests: [not_null]
+      - name: stint
+        data_tests: [not_null]
+  - name: mart_race_pace
+    description: Clean-lap race pace summary per driver and race.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver
+        data_tests: [not_null]
+  - name: mart_pit_stops
+    description: Derived pit stop events with green vs SC/VSC context and time loss.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver
+        data_tests: [not_null]
+      - name: pit_lap
+        data_tests: [not_null]
+  - name: mart_race_control_events
+    description: Non-green track status events per race lap.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: lap_number
+        data_tests: [not_null]
+  - name: mart_tyre_degradation_base
+    description: Clean laps enriched with stint lap index, fuel proxy, and circuit metadata.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+      - name: driver
+        data_tests: [not_null]
+      - name: lap_number
+        data_tests: [not_null]
+  - name: mart_data_coverage
+    description: Per-race data completeness and clean-lap ratios.
+    columns:
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]

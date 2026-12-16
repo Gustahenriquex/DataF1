@@ -1,7 +1,7 @@
-# Local infrastructure. Values come from `.env` (copy `.env.example`).
-#   docker compose up -d postgres     start the database
-#   docker compose down               stop it (data persists in the named volume)
-#   docker compose down -v            stop it AND delete all data
+# Local & full-stack infrastructure. Values come from `.env` (copy `.env.example`).
+#   docker compose up -d postgres     start PostgreSQL only
+#   docker compose up -d              start PostgreSQL + FastAPI + Streamlit cockpit
+#   docker compose down               stop services (data persists in pgdata volume)
 
 services:
   postgres:
@@ -12,7 +12,6 @@ services:
       POSTGRES_USER: ${F1I_DB_USER:-f1i}
       POSTGRES_PASSWORD: ${F1I_DB_PASSWORD:?set F1I_DB_PASSWORD in .env}
     ports:
-      # Bound to localhost only: the database is never exposed to the network.
       - "127.0.0.1:${F1I_DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -21,6 +20,52 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: f1i-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      F1I_ENV: ${F1I_ENV:-prod}
+      F1I_DB_HOST: postgres
+      F1I_DB_PORT: 5432
+      F1I_DB_NAME: ${F1I_DB_NAME:-f1i}
+      F1I_DB_USER: ${F1I_DB_USER:-f1i}
+      F1I_DB_PASSWORD: ${F1I_DB_PASSWORD:?set F1I_DB_PASSWORD in .env}
+      F1I_LLM_PROVIDER: ${F1I_LLM_PROVIDER:-none}
+      F1I_LLM_API_KEY: ${F1I_LLM_API_KEY:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    container_name: f1i-dashboard
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      F1I_ENV: ${F1I_ENV:-prod}
+      F1I_DB_HOST: postgres
+      F1I_DB_PORT: 5432
+      F1I_DB_NAME: ${F1I_DB_NAME:-f1i}
+      F1I_DB_USER: ${F1I_DB_USER:-f1i}
+      F1I_DB_PASSWORD: ${F1I_DB_PASSWORD:?set F1I_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8501:8501"
+    command:
+      [
+        "streamlit",
+        "run",
+        "app/main.py",
+        "--server.address=0.0.0.0",
+        "--server.port=8501",
+        "--server.headless=true",
+      ]
     restart: unless-stopped
 
 volumes:

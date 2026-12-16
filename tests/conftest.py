@@ -37,6 +37,7 @@ def settings(tmp_path: Path) -> Settings:
         _env_file=None,
         data_dir=tmp_path / "data",
         log_dir=tmp_path / "logs",
+        models_dir=tmp_path / "models",
         db_password="test-password",
     )
 
