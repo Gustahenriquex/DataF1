@@ -5,6 +5,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 from sqlalchemy import create_engine
+from sqlalchemy.pool import StaticPool
 
 from f1_intelligence.data.laps import derive_stints, flag_clean_laps, normalize_compound_series
 from f1_intelligence.database import (
@@ -18,7 +19,11 @@ from f1_intelligence.services import WarehouseService
 
 
 def _seeded_service() -> WarehouseService:
-    engine = create_engine("sqlite:///:memory:")
+    engine = create_engine(
+        "sqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
     results = pd.DataFrame(
         [
             {
