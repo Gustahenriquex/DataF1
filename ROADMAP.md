@@ -45,12 +45,12 @@
 - [x] Keep legacy `app/streamlit_app.py` working cleanly for backward compatibility
 
 ## Phase 4 — Advanced Analytics & Machine Learning · P0
-- [ ] Leakage-safe feature engineering (`src/f1_intelligence/features/`) using pre-race / pre-lap-only context
-- [ ] Model A — Lap Time Prediction (Historical Baseline, Linear/Ridge, Random Forest, Gradient Boosting; MAE, RMSE, R²)
-- [ ] Model B — Tyre Degradation Estimation (controlling for fuel proxy, driver pace, track conditions; MAE, RMSE, R²)
-- [ ] Model C — Finishing Position Probability (Logistic Regression, Random Forest, Gradient Boosting; Log Loss, Brier Score, Accuracy)
-- [ ] Chronological train/test split, residual analysis, model artifact versioning, and `docs/model_cards/`
-- [ ] Automated ML leakage & reproducibility tests (`tests/ml/`)
+- [x] Leakage-safe feature engineering (`src/f1_intelligence/features/`) using pre-race / pre-lap-only context
+- [x] Model A — Lap Time Prediction (Historical Baseline, Linear Regression, Random Forest, Gradient Boosting; MAE, RMSE, R²)
+- [x] Model B — Tyre Degradation Estimation (controlling for fuel proxy, driver pace, race phase; MAE, RMSE, R²)
+- [x] Model C — Finishing Position Probability (Grid Baseline, Logistic Regression, Random Forest, Gradient Boosting; Log Loss, Brier Score, Accuracy)
+- [x] Chronological train/test split, residual analysis, model artifact versioning, and `docs/model_cards/MODEL_CARDS.md`
+- [x] Automated ML leakage & reproducibility tests (`tests/ml/test_ml_pipeline.py`)
 
 ## Phase 5 — Race Strategy Simulator · P1
 - [ ] Tyre pace + degradation + uncertainty model

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import streamlit as st
-
 from app.components.filters import render_global_sidebar
 from app.components.theme import apply_cockpit_theme, render_page_header
 

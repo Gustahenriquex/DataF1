@@ -5,10 +5,10 @@ from __future__ import annotations
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
 from app.components.charts import lap_progression_chart, stint_timeline_chart, style_figure
 from app.components.filters import render_global_sidebar
 from app.components.theme import apply_cockpit_theme, format_lap_time, render_page_header
+
 from f1_intelligence.analytics import analyze_pit_stops, extract_safety_car_laps
 
 apply_cockpit_theme()
