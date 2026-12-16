@@ -60,9 +60,9 @@
 - [x] Simulation unit & reproducibility tests (`tests/simulation/`)
 
 ## Phase 6 — AI Race Engineer 2.0 · P0 (Core) / P1 (Full Eval)
-- [ ] Implement 8 typed, validated analytical tools (`get_race_results`, `get_driver_race_pace`, `compare_driver_stints`, `analyze_tyre_degradation`, `calculate_pit_loss`, `get_driver_telemetry`, `predict_lap_time`, `simulate_race_strategy`)
-- [ ] Build grounded AI Race Engineer orchestrator (LLM-backed when key is configured + deterministic tool-grounded synthesizer fallback offline)
-- [ ] Create ~30-question evaluation benchmark covering all 6 categories + automated grounding/hallucination checks (`tests/ai/`)
+- [x] Implement 8 typed, validated analytical tools (`get_race_results`, `get_driver_race_pace`, `compare_driver_stints`, `analyze_tyre_degradation`, `calculate_pit_loss`, `get_driver_telemetry`, `predict_lap_time`, `simulate_race_strategy`)
+- [x] Build grounded AI Race Engineer orchestrator (LLM-backed when key is configured + deterministic tool-grounded synthesizer fallback offline)
+- [x] Create ~30-question evaluation benchmark covering all 6 categories + automated grounding/hallucination checks (`tests/ai/`)
 
 ## Phase 7 — FastAPI Backend, Infrastructure & CI/CD · P0/P1
 - [ ] Implement FastAPI backend (`api/main.py`, `routers/`, `schemas/`, `dependencies.py`) with all required endpoints, Pydantic validation, OpenAPI docs, request logging, and health checks
