@@ -65,10 +65,10 @@
 - [x] Create ~30-question evaluation benchmark covering all 6 categories + automated grounding/hallucination checks (`tests/ai/`)
 
 ## Phase 7 — FastAPI Backend, Infrastructure & CI/CD · P0/P1
-- [ ] Implement FastAPI backend (`api/main.py`, `routers/`, `schemas/`, `dependencies.py`) with all required endpoints, Pydantic validation, OpenAPI docs, request logging, and health checks
-- [ ] Add `Dockerfile` and extend `docker-compose.yml` (Postgres + API + Streamlit)
-- [ ] Update `.github/workflows/ci.yml` (Ruff, pytest unit/ml/simulation/ai/data_quality/integration, dbt build/test checks)
-- [ ] Update `.env.example` with placeholders only (no committed secrets)
+- [x] Implement FastAPI backend (`api/main.py`, `routers/`, `schemas/`, `dependencies.py`) with all required endpoints, Pydantic validation, OpenAPI docs, request logging, and health checks
+- [x] Add `Dockerfile` and extend `docker-compose.yml` (Postgres + API + Streamlit)
+- [x] Update `.github/workflows/ci.yml` (Ruff, pytest unit/ml/simulation/ai/data_quality/integration, dbt build/test checks)
+- [x] Update `.env.example` with placeholders only (no committed secrets)
 
 ## Phase 8 — Documentation, ADRs & Portfolio Packaging · P0
 - [ ] Write ADRs (`docs/adr/`), API docs (`docs/api/`), and comprehensive English `README.md`

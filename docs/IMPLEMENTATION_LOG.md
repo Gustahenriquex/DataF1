@@ -136,3 +136,16 @@ This log records every engineering phase, architectural decision, file change, c
    - `engineer.py`: `AIRaceEngineer` supporting OpenAI-backed grounded synthesis when configured and deterministic tool-grounded synthesis offline, plus explicit out-of-scope and missing-data handling.
 2. Wired `app/pages/08_AI_Race_Engineer.py` with interactive chat, quick prompts, grounding verification badge, and tool provenance inspector.
 3. Added `tests/ai/test_ai_race_engineer.py` with 30 benchmark questions across 6 categories plus grounding verification tests.
+
+---
+
+## 2026-12-15 — Phase 7: FastAPI Backend, Docker & CI/CD (`feature/api-docker-ci`)
+
+### Actions Taken
+1. Implemented FastAPI backend under `api/`:
+   - `main.py`: `create_app()`, CORS, HTTP request timing/logging middleware, domain exception handlers (`404`, `503`), and `/health`.
+   - `dependencies.py` & `schemas.py`: Typed request/response schemas and DI providers.
+   - `routers/warehouse.py` & `routers/intelligence.py`: REST endpoints for seasons, races, results, pace, stints, pit stops, tyre degradation, standings, ML evaluation/prediction, strategy simulation, and AI Race Engineer.
+2. Added `Dockerfile` and expanded `docker-compose.yml` to run PostgreSQL 17, FastAPI (`8000`), and Streamlit (`8501`).
+3. Updated `.github/workflows/ci.yml` with Ruff checks, full offline test suite, PostgreSQL integration tests, and `dbt parse`.
+4. Added `tests/api/test_api.py` covering warehouse, analytics, ML, simulation, AI, and error-mapping endpoints.

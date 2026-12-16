@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop]
   pull_request:
 
 concurrency:
@@ -36,13 +36,16 @@ jobs:
       - name: Install dependencies (locked)
         run: uv sync --locked
 
-      - name: Lint
+      - name: Lint & Format
         run: |
           uv run ruff check .
           uv run ruff format --check .
 
-      - name: Unit tests
-        run: uv run pytest --cov=f1i --cov-report=term-missing
+      - name: Offline tests (unit, ml, simulation, ai, api)
+        run: uv run pytest --cov=f1_intelligence --cov-report=term-missing
 
       - name: Integration tests (PostgreSQL)
         run: uv run pytest -m integration
+
+      - name: dbt parse check
+        run: uv run dbt parse --project-dir dbt --profiles-dir dbt
