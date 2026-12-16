@@ -93,3 +93,22 @@ This log records every engineering phase, architectural decision, file change, c
 ### Verification
 - `ruff check .` & `ruff format --check .` → Passed.
 - `pytest` (offline suite) → `75 passed, 3 deselected`.
+
+---
+
+## 2026-12-08 — Phase 4: Machine Learning & Temporal Evaluation (`feature/ml-predictions`)
+
+### Actions Taken
+1. Implemented leakage-safe chronological feature engineering (`src/f1_intelligence/features/engineering.py`) using strictly shifted prior-race baselines (`circuit_prior_lap_s`, `driver_prior_pace_offset_s`, `driver_prior_avg_finish`, `constructor_prior_points_avg`).
+2. Implemented chronological race splitter and leakage assertion (`src/f1_intelligence/ml/training/splits.py`), metrics (`src/f1_intelligence/ml/evaluation/metrics.py`), trainers for Models A, B, and C (`src/f1_intelligence/ml/training/trainers.py`), reproducible training runner (`src/f1_intelligence/ml/evaluation/runner.py`), and `MLInferenceService` (`src/f1_intelligence/ml/inference/predictor.py`).
+3. Wired `f1i train` CLI command and `app/pages/07_ML_Predictions.py`.
+4. Executed `f1i train --version v1_local --seed 42` on the real local dataset (Jolpica 2020–2026 + FastF1 2021, 2022, 2025 R01–R03) and documented exact metrics and limitations in `docs/model_cards/MODEL_CARDS.md`:
+   - Model A best: `linear_regression` (`MAE=5.447s`, `RMSE=9.312s`, `R²=0.443`, `n_test=9,856`)
+   - Model B best: `linear_regression` (`MAE=1.203s`, `RMSE=1.840s`, `R²=0.186`, `n_test=9,274`)
+   - Model C best: `gradient_boosting` (`Log Loss=0.7222`, `Brier=0.4308`, `Accuracy=0.6805`, `n_test=773`)
+5. Added `tests/ml/test_ml_pipeline.py` (4 tests verifying strict temporal ordering, zero future leakage, determinism, and missing-artifact handling).
+
+### Verification
+- `ruff check .` & `ruff format --check .` → Passed (`86` files).
+- `pytest tests/ml/test_ml_pipeline.py` → `4 passed`.
+- `f1i train --version v1_local --seed 42` → Exit `0`.

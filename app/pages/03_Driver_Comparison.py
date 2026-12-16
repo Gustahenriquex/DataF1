@@ -5,7 +5,6 @@ from __future__ import annotations
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-
 from app.components.charts import style_figure
 from app.components.filters import render_global_sidebar
 from app.components.theme import (
@@ -14,6 +13,7 @@ from app.components.theme import (
     format_lap_time,
     render_page_header,
 )
+
 from f1_intelligence.analytics import compare_drivers, compute_lap_delta
 
 apply_cockpit_theme()

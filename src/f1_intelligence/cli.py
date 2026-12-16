@@ -121,5 +121,20 @@ def run_api(
     uvicorn.run("api.main:app", host=host, port=port, reload=reload)
 
 
+@app.command("train")
+def train_models(
+    version: str = typer.Option(None, help="Optional model version tag."),
+    seed: int = typer.Option(42, help="Random seed for reproducible training."),
+) -> None:
+    """Train and chronologically evaluate ML models A, B, and C from local raw data."""
+    from f1_intelligence.ml import run_training_pipeline
+
+    report = run_training_pipeline(get_settings(), version_tag=version, random_state=seed)
+    typer.echo(f"Trained version {report['version']}")
+    for name, info in report["models"].items():
+        best = info["best_candidate"]
+        typer.echo(f"  - {name}: best={best}, metrics={info['candidates'][best]}")
+
+
 if __name__ == "__main__":
     app()
