@@ -73,7 +73,7 @@ picked = [d for d in picked if d in all_drivers] or all_drivers[:4]
 clean_only = st.toggle("Clean laps only (green flag, no pit laps, no slow outliers)", value=True)
 view_laps = laps[laps["driver"].isin(picked)]
 if clean_only:
-    view_laps = view_laps[view_laps["is_clean"]]
+    view_laps = view_laps[view_laps["is_clean"].astype(bool)]
 
 c1, c2 = st.columns(2)
 with c1:
