@@ -53,11 +53,11 @@
 - [x] Automated ML leakage & reproducibility tests (`tests/ml/test_ml_pipeline.py`)
 
 ## Phase 5 — Race Strategy Simulator · P1
-- [ ] Tyre pace + degradation + uncertainty model
-- [ ] Pit stop loss model (pit lane time, stationary time, green vs SC/VSC relative loss)
-- [ ] Monte Carlo simulation engine with configurable random seeds, SC/VSC scenarios, confidence intervals, and sensitivity analysis
-- [ ] Historical race backtesting separating calibration events from evaluation events
-- [ ] Simulation unit & reproducibility tests (`tests/simulation/`)
+- [x] Tyre pace + degradation + uncertainty model
+- [x] Pit stop loss model (pit lane time, stationary time, green vs SC/VSC relative loss)
+- [x] Monte Carlo simulation engine with configurable random seeds, SC/VSC scenarios, confidence intervals, and sensitivity analysis
+- [x] Historical race backtesting separating calibration events from evaluation events
+- [x] Simulation unit & reproducibility tests (`tests/simulation/`)
 
 ## Phase 6 — AI Race Engineer 2.0 · P0 (Core) / P1 (Full Eval)
 - [ ] Implement 8 typed, validated analytical tools (`get_race_results`, `get_driver_race_pace`, `compare_driver_stints`, `analyze_tyre_degradation`, `calculate_pit_loss`, `get_driver_telemetry`, `predict_lap_time`, `simulate_race_strategy`)
