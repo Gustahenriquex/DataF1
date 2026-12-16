@@ -149,3 +149,11 @@ This log records every engineering phase, architectural decision, file change, c
 2. Added `Dockerfile` and expanded `docker-compose.yml` to run PostgreSQL 17, FastAPI (`8000`), and Streamlit (`8501`).
 3. Updated `.github/workflows/ci.yml` with Ruff checks, full offline test suite, PostgreSQL integration tests, and `dbt parse`.
 4. Added `tests/api/test_api.py` covering warehouse, analytics, ML, simulation, AI, and error-mapping endpoints.
+
+---
+
+## 2026-12-15 — Phase 8: Documentation, ADRs & Final Verification (`feature/docs-portfolio`)
+
+### Actions Taken
+1. Added Architecture Decision Records (`docs/adr/ADR-001` through `ADR-003`), API Reference (`docs/api/API_REFERENCE.md`), and updated `README.md` with Mermaid architecture diagram, quickstart, and documentation map.
+2. Marked Phase 8 documentation and final verification complete in `ROADMAP.md` (screenshots remain unchecked until captured from a live DB/UI session).

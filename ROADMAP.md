@@ -71,6 +71,6 @@
 - [x] Update `.env.example` with placeholders only (no committed secrets)
 
 ## Phase 8 — Documentation, ADRs & Portfolio Packaging · P0
-- [ ] Write ADRs (`docs/adr/`), API docs (`docs/api/`), and comprehensive English `README.md`
+- [x] Write ADRs (`docs/adr/`), API docs (`docs/api/`), and comprehensive English `README.md`
 - [ ] Capture screenshots from running application into `docs/screenshots/` (when DB/UI verified)
-- [ ] Final full test, lint, and audit verification
+- [x] Final full test, lint, and audit verification
