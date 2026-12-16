@@ -124,3 +124,15 @@ This log records every engineering phase, architectural decision, file change, c
    - `calibration.py`: Data-driven calibration (`calibrate_race_simulation_inputs`) reusing `analytics.analyze_tyre_degradation` and `analytics.analyze_pit_stops`, plus leakage-free `backtest_historical_race`.
 2. Wired `app/pages/06_Strategy_Simulator.py` with Strategy Comparison, Pit-Window Sensitivity, and Historical Backtest tabs.
 3. Added `tests/simulation/test_strategy_simulator.py` covering determinism, input validation, SC pit-loss advantage, sensitivity sweeps, calibration, and backtesting.
+
+---
+
+## 2026-12-15 — Phase 6: AI Race Engineer 2.0 (`feature/ai-race-engineer`)
+
+### Actions Taken
+1. Built `src/f1_intelligence/ai/`:
+   - `tools.py`: `RaceEngineerToolkit` implementing all 8 typed analytical tools (`get_race_results`, `get_driver_race_pace`, `compare_driver_stints`, `analyze_tyre_degradation`, `calculate_pit_loss`, `get_driver_telemetry`, `predict_lap_time`, `simulate_race_strategy`) and `TOOL_SCHEMAS`.
+   - `grounding.py`: `verify_numeric_grounding()` enforcing that every numeric token in an answer traces back to tool outputs or the user prompt.
+   - `engineer.py`: `AIRaceEngineer` supporting OpenAI-backed grounded synthesis when configured and deterministic tool-grounded synthesis offline, plus explicit out-of-scope and missing-data handling.
+2. Wired `app/pages/08_AI_Race_Engineer.py` with interactive chat, quick prompts, grounding verification badge, and tool provenance inspector.
+3. Added `tests/ai/test_ai_race_engineer.py` with 30 benchmark questions across 6 categories plus grounding verification tests.
