@@ -112,3 +112,15 @@ This log records every engineering phase, architectural decision, file change, c
 - `ruff check .` & `ruff format --check .` → Passed (`86` files).
 - `pytest tests/ml/test_ml_pipeline.py` → `4 passed`.
 - `f1i train --version v1_local --seed 42` → Exit `0`.
+
+---
+
+## 2026-12-15 — Phase 5: Counterfactual Race Strategy Simulator (`feature/strategy-simulator`)
+
+### Actions Taken
+1. Built `src/f1_intelligence/simulation/`:
+   - `models.py`: Typed Pydantic configs/results (`TyreCompoundProfile`, `PitStopLossConfig`, `SafetyCarScenario`, `StrategyPlan`, `SimulationConfig`, `StrategyComparisonSummary`, `BacktestResult`).
+   - `engine.py`: Deterministic Monte Carlo engine with Common Random Numbers (`simulate_strategy`, `compare_strategies`, `run_pit_lap_sensitivity`), supporting green, probabilistic SC/VSC, and fixed SC/VSC regimes.
+   - `calibration.py`: Data-driven calibration (`calibrate_race_simulation_inputs`) reusing `analytics.analyze_tyre_degradation` and `analytics.analyze_pit_stops`, plus leakage-free `backtest_historical_race`.
+2. Wired `app/pages/06_Strategy_Simulator.py` with Strategy Comparison, Pit-Window Sensitivity, and Historical Backtest tabs.
+3. Added `tests/simulation/test_strategy_simulator.py` covering determinism, input validation, SC pit-loss advantage, sensitivity sweeps, calibration, and backtesting.
